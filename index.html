@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メールで予約する | ACADEMY YOSHIWARA</title>
+<style>
+  body {
+    margin: 0;
+    padding: 24px 12px;
+    background: #111;
+    font-family: sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="reservation-wrap">
+  <button class="reservation-button" onclick="toggleReservation()">
+    <span class="mail-icon">✉</span>
+    <span class="button-text">
+      <small>RESERVATION</small>
+      メールで予約する
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <div id="reservationForm" class="reservation-form">
+    <div class="form-heading">
+      <small>RESERVATION FORM</small>
+      <h2>ご予約フォーム</h2>
+      <p>下記内容をご入力ください</p>
+    </div>
+
+    <form onsubmit="sendReservation(event)">
+      <label>お名前</label>
+      <input id="customerName" type="text"
+        placeholder="お名前をご入力ください" required>
+
+      <label>ご希望日</label>
+      <input id="reserveDate" type="date" required>
+
+      <label>ご希望時間</label>
+      <input id="reserveTime" type="time" required>
+
+      <label>希望コース</label>
+      <select id="course">
+        <option value="110分" selected>110分</option>
+        <option value="130分">130分</option>
+        <option value="150分">150分</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <label>お問い合わせ内容</label>
+      <textarea id="reserveMessage"
+        placeholder="ご要望などございましたらご入力ください"></textarea>
+
+      <button type="submit" class="send-button">
+        予約内容をメールで送信
+      </button>
+      <p class="note">
+        ※送信ボタンを押すとメールアプリが起動します。
+      </p>
+    </form>
+  </div>
+</div>
+
+<style>
+.reservation-wrap {
+  max-width: 440px;
+  margin: 20px auto;
+  font-family: sans-serif;
+}
+
+.reservation-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 19px 22px;
+  background: linear-gradient(135deg,#302b23,#111);
+  border: 1px solid #b99a5c;
+  border-radius: 5px;
+  color: #e5cd9c;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+.mail-icon { font-size: 24px; }
+
+.button-text {
+  font-size: 16px;
+}
+
+.button-text small {
+  display: block;
+  font-size: 9px;
+  color: #b99a5c;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+.arrow {
+  font-size: 24px;
+  margin-left: auto;
+}
+
+.reservation-form {
+  display: none;
+  margin-top: 14px;
+  padding: 24px 20px;
+  background: #171613;
+  border: 1px solid #b99a5c;
+  border-radius: 5px;
+  color: #e5cd9c;
+}
+
+.reservation-form.active { display: block; }
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.form-heading small {
+  color: #b99a5c;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.form-heading h2 {
+  font-weight: normal;
+  font-size: 21px;
+  margin: 10px 0;
+}
+
+.form-heading p {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.reservation-form label {
+  display: block;
+  font-size: 13px;
+  margin: 17px 0 8px;
+  color: #d9c18f;
+}
+
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  background: #24221e;
+  border: 1px solid #5d513c;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.reservation-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.send-button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #b99a5c;
+  background: linear-gradient(135deg,#b99a5c,#8d703d);
+  color: #171613;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.note {
+  color: #999;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 12px;
+}
+</style>
+
+<script>
+function toggleReservation() {
+  document.getElementById("reservationForm")
+    .classList.toggle("active");
+}
+
+function sendReservation(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value;
+  const date = document.getElementById("reserveDate").value;
+  const time = document.getElementById("reserveTime").value;
+  const course = document.getElementById("course").value;
+  const message = document.getElementById("reserveMessage").value;
+
+  const subject = "ご予約のお問い合わせ";
+  const body =
+    "お名前：" + name + "\n" +
+    "ご希望日：" + date + "\n" +
+    "ご希望時間：" + time + "\n" +
+    "希望コース：" + course + "\n" +
+    "お問い合わせ内容：" + message;
+
+  window.location.href =
+    "mailto:yusuk73@icloud.com?subject=" +
+    encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+}
+</script>
+
+</body>
+</html>
